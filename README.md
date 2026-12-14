@@ -96,6 +96,7 @@ gh api -X POST repos/waiav123/ai-sub-guide/pages -f "source[branch]=main" -f "so
 
 - [订阅手记 · 海外 AI 订阅国内支付指南](https://waiav123.github.io/ai-sub-guide/)（32 篇）
 - [3D Secure 验证失败：验证通过不等于扣款成功](https://waiav123.github.io/3ds-verify-failed/)（独立主题站）
+- [3D Secure verification failed (English)](https://waiav123.github.io/3d-secure-failed/)（英文中立诊断页）
 - [ChatGPT Plus 哪个区最便宜](https://waiav123.github.io/ai-sub-guide/chatgpt-plus-region-price.html)
 - [Claude 会话已过期 请重新登录](https://waiav123.github.io/ai-sub-guide/claude-session-expired.html)
 - [Gemini 提示地区不可用](https://waiav123.github.io/gemini-region-unavailable/)（独立主题站）
