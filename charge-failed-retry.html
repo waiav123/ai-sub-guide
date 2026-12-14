@@ -190,6 +190,33 @@
   <p>所以「防止被顶扣」的动作顺序是：先把你想留的那张设为默认，再删掉其余保存的卡。注意默认卡不能直接删，得先有另一张顶上；另外官方还写了一句容易被忽略的：已移除的卡<b>「可能仍保存在我们的支付处理商处」</b>，要彻底删除得联系支持。</p>
 
   <p>这也解释了为什么很多人「没换卡却被扣了两次」：第一次是主卡被拒后备用卡顶上，第二次是他自己又手动付了一遍。查账时先看有没有两笔不同卡号的记录，再决定要不要申请退款。</p>
+  <h2>先学会把账找出来：三个平台各查哪里</h2>
+
+  <p>上面四种情况靠短信是分不清的，唯一可靠的办法是去账单侧看原始记录。麻烦在于「账单页」不是一个地方：同一个订阅，在官网买的、在 App Store 买的、在 Google Play 买的，记录在不同的系统里，互相看不到。</p>
+
+  <p>OpenAI 在帮助页（英文原文，article 12356340）把这条边界写得很清楚：「Receipts for subscriptions started through the Apple App Store or Google Play won't appear here—check your app-store purchase history instead.」前半句还给了网页订阅的路径：「In ChatGPT on the web, open Settings &gt; Billing and find Invoices.」也就是说，网页订阅去 ChatGPT 设置里的 Billing 找发票，商店订阅回商店找收据，两边不互通。</p>
+
+  <p>Apple 侧查得更细，而且支持按金额反查（support.apple.com/zh-cn/118212）：</p>
+
+  <ol>
+    <li>「前往 reportaproblem.apple.com。登录你的 Apple 账户以查看你的购买列表。」</li>
+    <li>「轻点"App 与购买记录"……轻点"购买记录"。」</li>
+    <li>「要查看更多购买项目，请轻点"购买记录"顶部的"过去 90 天"，然后选择其他方式筛选购买项目。」默认窗口只有 90 天，更早的要主动改。</li>
+    <li>只知道金额、不知道项目时：「可以按金额搜索」。</li>
+  </ol>
+
+  <table>
+    <thead><tr><th>你在哪买的</th><th>账在哪</th><th>会不会出现在平台账单页</th></tr></thead>
+    <tbody>
+      <tr><td>ChatGPT 网页订阅</td><td>ChatGPT 设置 → Billing → Invoices</td><td>会，这是它的主场</td></tr>
+      <tr><td>App Store 内购</td><td>reportaproblem.apple.com → 购买记录（默认 90 天）</td><td>不会，官方明说「won't appear here」</td></tr>
+      <tr><td>Google Play 内购</td><td>Play 商店 → 付款和订阅 → 预算和订单记录</td><td>不会，同上</td></tr>
+      <tr><td>第三方代充</td><td>卖家提供的订单号 + 平台售后记录</td><td>不会，平台侧根本不知道这笔交易</td></tr>
+    </tbody>
+  </table>
+
+  <p>这张表的实际用处是省掉一轮无效沟通：在 App Store 买的订阅，跑去平台客服问「为什么没收到发票」，客服只能告诉你去看 Apple。反过来，商店侧也查不到网页订阅的任何记录。先按购买渠道找对系统，再谈退款与重试。</p>
+
   <h2>什么时候该换卡，什么时候不该换</h2>
 
   <p>换卡的判据不是「这次失败」，而是「失败点在哪一层」。把原因按可能性排一遍，比继续换卡省时间——<a href="card-declined.html">卡被拒的七个原因</a>。如果拒付来自发卡国、BIN 段或发卡行的风险规则，换一张同国同 BIN 的卡，结果通常一模一样——因为被拒的是那一层，不是那张卡。</p>
