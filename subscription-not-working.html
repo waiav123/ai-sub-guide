@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>订阅还在但用不了？ChatGPT / Claude 打不开、转圈、报错的排查顺序</title>
+<meta name="description" content="订阅状态正常，页面却打不开、一直转圈、或者提示不可用。这篇按从网络到账号的五层顺序排查，每层给具体验证动作，避免在错误的地方浪费一小时。">
+<link rel="canonical" href="https://waiav123.github.io/ai-sub-guide/subscription-not-working.html">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="订阅还在但用不了？ChatGPT / Claude 打不开、转圈、报错的排查顺序">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"订阅还在，但页面一直转圈怎么办？","acceptedAnswer":{"@type":"Answer","text":"先分辨是网络问题还是账号问题：换一个网络（手机热点）打开同一页面。换了能开，问题在本地网络或代理；换了还不行，问题在账号侧。"}},
+{"@type":"Question","name":"提示“not available in your country”是订阅失效吗？","acceptedAnswer":{"@type":"Answer","text":"不是。这是地区可用性限制，与订阅状态无关。订阅仍按原价计费，能否访问取决于你当前出口的地区。"}},
+{"@type":"Question","name":"换设备就能用了，说明什么？","acceptedAnswer":{"@type":"Answer","text":"说明限制在设备侧，不是账号或订阅。通常是设备计数、浏览器缓存或某个插件拦截了关键请求。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">订阅手记</a>
+    <nav>
+      <a href="index.html">总览</a>
+      <a href="card-declined.html">付款被拒</a>
+      <a href="paid-but-free.html">扣款未生效</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>订阅没掉，但用不了：五层排查法</h1>
+  <p class="meta">核对日期 2026-12-15 · 约 2,600 字 · 阅读 8 分钟</p>
+
+  <p class="lead">「用不了」是一个笼统的说法。它可能是网络层没通、可能是地区被限制、可能是账号被标记、也可能只是浏览器插件拦了一个请求。</p>
+
+  <p>这五层要从外往里查，顺序错了会浪费大量时间——比如你在纠结账号问题，其实只是代理节点挂了。</p>
+
+  <h2>第一层：网络通不通</h2>
+
+  <p><b>验证动作：</b>把手机开热点，用手机网络打开同一个页面。</p>
+
+  <table>
+    <thead><tr><th>结果</th><th>结论</th><th>下一步</th></tr></thead>
+    <tbody>
+      <tr><td>手机能开，电脑不能</td><td>本地网络或代理有问题</td><td>查第二层</td></tr>
+      <tr><td>两边都不能开</td><td>可能是地区或账号问题</td><td>查第三、四层</td></tr>
+      <tr><td>两边都能开</td><td>间歇性故障</td><td>观察，记录时间点</td></tr>
+    </tbody>
+  </table>
+
+  <p>顺带说一句：转圈三十秒以上没有响应，八成是请求根本没发出去，而不是服务器慢。</p>
+
+  <h2>第二层：代理与出口</h2>
+
+  <p>如果你用代理，先看三件事：</p>
+
+  <ul>
+    <li><b>节点是否还有流量。</b>很多订阅到期不提示，表现就是所有网站都打不开。</li>
+    <li><b>分流规则是否把目标域名走了直连。</b>直连国内访问不了，就一直转圈。</li>
+    <li><b>是否用了机房 IP。</b>机房 IP 被平台大面积标记，能连上但会被挡在应用层。</li>
+  </ul>
+
+  <p>验证方式很土但有效：打开一个只在国内能访问的网站和一个只在海外能访问的网站，看哪个能开。两个都不通，是代理整体挂了。</p>
+
+  <h2>第三层：地区可用性</h2>
+
+  <p>提示「not available in your country」或「unsupported region」，说明你现在这个出口的地区不在可用范围内。这和订阅状态无关——钱照扣，功能不可用。</p>
+
+  <p>处理：换一个可用地区的出口。注意两点：一是不要频繁跨大洲跳（会触发风控），二是选定一个地区后固定用它。</p>
+
+  <h2>第四层：账号状态</h2>
+
+  <p>到了这一层，先确认账号是「被限制」还是「被停用」，两者处理方式不同。</p>
+
+  <table>
+    <thead><tr><th>表现</th><th>含义</th><th>能不能救</th></tr></thead>
+    <tbody>
+      <tr><td>能登录，但功能被锁</td><td>账号被限制</td><td>多数能，等或申诉</td></tr>
+      <tr><td>登录时提示账号已停用</td><td>账号被封</td><td>看平台，多数难</td></tr>
+      <tr><td>能登录，但一直要求验证</td><td>风控挑战</td><td>能，走完验证即可</td></tr>
+      <tr><td>登录后直接跳回首页</td><td>会话失效</td><td>能，清环境重登</td></tr>
+    </tbody>
+  </table>
+
+  <h2>第五层：浏览器与设备</h2>
+
+  <p>前三层都正常，功能还是不出来，问题通常在客户端：</p>
+
+  <ul>
+    <li><b>广告拦截插件。</b>部分插件会拦掉平台的关键脚本，表现为页面加载一半卡住。</li>
+    <li><b>Cookie 与本地存储损坏。</b>清一次即可。</li>
+    <li><b>设备计数超限。</b>换设备能立刻用，就是这一类，见<a href="device-limit.html">设备上限那篇</a>。</li>
+    <li><b>系统时间不对。</b>时间偏差超过几分钟会让鉴权失败，很难想到但确实存在。</li>
+  </ul>
+
+  <h2>不同症状对应的最短路径</h2>
+
+  <table>
+    <thead><tr><th>症状</th><th>最可能在哪层</th><th>第一步做什么</th></tr></thead>
+    <tbody>
+      <tr><td>页面白屏</td><td>第二层（代理/脚本）</td><td>换网络试</td></tr>
+      <tr><td>一直转圈</td><td>第一/二层</td><td>手机热点对比</td></tr>
+      <tr><td>提示地区不可用</td><td>第三层</td><td>换出口地区</td></tr>
+      <tr><td>能开但功能灰掉</td><td>第四层</td><td>看账单与账号状态</td></tr>
+      <tr><td>能开但按钮点了没反应</td><td>第五层</td><td>关插件 + 无痕</td></tr>
+      <tr><td>只有这台设备不行</td><td>第五层</td><td>换设备验证</td></tr>
+    </tbody>
+  </table>
+
+  <h2>一个常被忽略的点：订阅到期了但界面没更新</h2>
+
+  <p>订阅到期后，前端有时还显示 Plus 标识，直到你刷新或重新登录。这时候你以为「订阅还在」，实际上权益已经停了。</p>
+
+  <p>所以任何「用不了」的排查，第一步都应该顺手看一眼账单页的续费日期，别把「已过期」当成「故障」查半小时。</p>
+
+  <h2>要不要找客服，怎么找</h2>
+
+  <p>满足下面两条再提工单，不然回复多半是模板：</p>
+
+  <ol>
+    <li>换网络、换设备、清环境都试过，仍然不行；</li>
+    <li>能提供具体时间点、报错原文截图、账号邮箱。</li>
+  </ol>
+
+  <p>如果是 App Store 内购的订阅，先找苹果客服，他们对订阅权益的处理比开发者快。</p>
+
+  <h2>给客服的记录模板</h2>
+
+  <p>排查过五层还是不行，说明这不是你能自己解决的。这时候一份结构化的记录能让工单少走两轮来回。<br>照着填，把方括号换成事实：</p>
+
+  <pre><code>Account: [email]
+Plan: [Plus / Pro / Team], billing cycle [monthly / annual]
+Problem started: [yyyy-mm-dd hh:mm timezone]
+Symptom: [blank page / spinner over 30s / "not available in your country" / feature greyed out]
+Already tried: cleared cookies, incognito window, another browser, mobile hotspot,
+another device ([which device, result]).
+Billing status: [Active / Pending], next renewal [date].
+Request: please confirm whether the subscription is active on your side.</code></pre>
+
+  <p>两条要点：一是把「已经试过什么」写清楚，避免客服让你重做一遍；二是把问题归到「请确认订阅状态」，而不是「你们坏了」——后者容易被当成情绪工单。</p>
+
+  <h2>故障期间的三个止损动作</h2>
+
+  <ol>
+    <li><b>先确认计费状态。</b>如果问题短期解决不了，评估要不要先取消自动续费，别让钱继续扣。</li>
+    <li><b>把重要产出导出来。</b>如果账号还有部分功能可用，把关键对话复制到本地，别指望问题解决后都还在。</li>
+    <li><b>记时间线。</b>什么时候开始、做了什么、结果如何，一行一行记。工单和申诉都要用，事后回忆一定不准。</li>
+  </ol>
+
+  <h2>如果买的是共享号</h2>
+
+  <p>共享号「用不了」的概率远高于自己的号，因为同车的人随时可能触发风控，把整个号拖下水。这种情况你除了找卖家补时长，没有别的办法。</p>
+
+  <p>这也是为什么长期用不该选共享号，原因见<a href="shared-account-risk.html">这篇</a>。</p>
+
+  <div class="callout">
+    <b>免责声明：</b>本文只做故障分层排查的说明，不提供任何绕过地区限制的方法。所涉第三方服务均由独立经营者提供。
+  </div>
+
+  <h2>按顺序试：一分钟定位法</h2>
+
+  <p>五层排查听起来麻烦，按这个顺序走，通常一分钟就能定位到大概方向：</p>
+
+  <ol>
+    <li><b>换一个浏览器或设备登录。</b>能用，问题在本地环境；不能用，往下走。</li>
+    <li><b>换一个网络出口。</b>能用，问题在出口；不能用，往下走。</li>
+    <li><b>看账号的订阅状态页。</b>显示已付费，问题在同步不是付款；显示 Free，回去查付款。</li>
+    <li><b>看是不是换了账号。</b>同一个浏览器里登陆过多个账号的情况非常常见。</li>
+  </ol>
+
+  <p>四步走完还没定位到，那就不是「排查」能解决的了，直接进客服流程。别在原地反复刷页面，那既不会好，也会让你错过恢复的时间窗。</p>
+
+  <p>最后一句：排查的价值在于「排除」，不在于「立刻修好」。你每排除一层，就少一次无效的等待，也少一封没必要的工单。</p>
+
+  <p>补一个细节：<b>有些问题只在「深度使用」时出现，比如上传文件失败、长对话中断。</b>这类不是账号问题，是限制了单个请求的容量，减小文件或拆短对话即可。</p>
+
+  <p class="meta">相关：<a href="paid-but-free.html">扣款了还是 Free</a> · <a href="device-limit.html">设备上限</a> · <a href="card-declined.html">付款被拒</a></p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    订阅手记 · 海外 AI 服务支付方式资料站<br>
+    内容更新于 2026 年 12 月，价格与政策以官方页面为准。
+  </div>
+</footer>
+
+</body>
+</html>

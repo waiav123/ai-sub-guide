@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your card has been declined 怎么办？ChatGPT / Claude 付款被拒的 7 个原因</title>
+<meta name="description" content="ChatGPT 提示 Your card has been declined，不是卡没钱。这篇按原因从高到低排列：发卡地区、账单地址、3-D Secure、卡的品类、IP 与环境、重复失败次数、平台侧风控，每条给判断方法和处理顺序。">
+<link rel="canonical" href="https://waiav123.github.io/ai-sub-guide/card-declined.html">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="Your card has been declined 怎么办？ChatGPT / Claude 付款被拒的 7 个原因">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"卡里有钱，为什么还是 declined？","acceptedAnswer":{"@type":"Answer","text":"拒付发生在收单方，不在你的银行。OpenAI 与 Anthropic 的收单方按发卡国家、BIN 段和风险评估决定是否放行，中国大陆发行的卡基本不在白名单内，换一张同国别的卡同样会被拒。"}},
+{"@type":"Question","name":"连续失败几次会被锁？","acceptedAnswer":{"@type":"Answer","text":"同一账号同一张卡连续失败通常 3 到 5 次后进入冷却，表现为后续任何卡都报同一错误。遇到这种情况先停 24 小时，不要在失败页面上反复重试。"}},
+{"@type":"Question","name":"虚拟卡能过吗？","acceptedAnswer":{"@type":"Answer","text":"取决于 BIN 段。部分虚拟卡发行方的号段已被平台批量拉黑，充值再多也过不去；能过的那部分通常还会在几天后触发二次验证或直接退款。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">订阅手记</a>
+    <nav>
+      <a href="index.html">总览</a>
+      <a href="chatgpt-plus-daichong-jiage.html">价格对照</a>
+      <a href="chatgpt-plus-zhifubao.html">支付宝付款</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>Your card has been declined：7 个原因，按可能性排序</h1>
+  <p class="meta">核对日期 2026-12-15 · 约 2,600 字 · 阅读 8 分钟</p>
+
+  <p class="lead">这条报错和你的银行余额没有关系。拒付发生在<b>收单方</b>（替 OpenAI 收钱的那家公司），它在你提交卡号的那一刻就做了决定，你的银行甚至没收到请求。</p>
+
+  <p>所以「换张卡试试」这个动作，只在某些原因下有用；在另一些原因下，你换十张也一样。下面按发生频率从高到低排。</p>
+
+  <h2>原因一：发卡地区不在白名单（占绝大多数）</h2>
+
+  <p><b>判断方法：</b>你的卡是中国大陆的银行发的——不管它是银联、Visa 还是 Mastercard，不管是不是双币卡。</p>
+
+  <p><b>为什么：</b>收单方按 ISO 国家码和 BIN 前六位做风险分层。中国大陆发卡是默认高风险区，直接不进白名单。这不是「风控误判」，是策略。</p>
+
+  <p><b>处理：</b>换发卡地区，或改走别的付款路径（外区 App Store、礼品卡、第三方代付）。同国别换银行无效。</p>
+
+  <h2>原因二：账单地址与国家不匹配</h2>
+
+  <p><b>判断方法：</b>你用的是海外卡或虚拟卡，但账单地址填了中国地址，或地址国家与卡的发卡国不一致。</p>
+
+  <p><b>为什么：</b>AVS（地址验证系统）会比对卡档记录的邮编。填错国家是明确的欺诈信号，直接拒。</p>
+
+  <p><b>处理：</b>账单地址必须与发卡行所在国一致，邮编要真实存在。虚拟卡通常自带美国地址，照抄即可，不要自己编。</p>
+
+  <h2>原因三：3-D Secure 没走完</h2>
+
+  <p><b>判断方法：</b>页面先转圈，然后跳回原页并报错；或者你的银行 App 里有待确认的验证请求。</p>
+
+  <p><b>为什么：</b>欧洲、日本等地区的卡强制 3DS。验证页弹窗被浏览器拦截、或你关得太快，都会当成失败。</p>
+
+  <p><b>处理：</b>换 Chrome 无痕窗口，关掉广告拦截插件，留足 60 秒完成验证。别在验证过程中切网络。</p>
+
+  <h2>原因四：卡的品类不对</h2>
+
+  <p><b>判断方法：</b>你用的是预付卡、礼品卡余额、或某些「虚拟借记卡」。</p>
+
+  <p><b>为什么：</b>预付类 BIN 段的拒付率和欺诈率都高，很多收单方直接整段拒绝。这类卡在别的地方能刷，在订阅类商户过不了。</p>
+
+  <p><b>处理：</b>换成真正的信用卡或借记卡。如果只有预付卡，就走礼品卡兑换的路径，别在官网硬试。</p>
+
+  <h2>原因五：IP 与环境对不上</h2>
+
+  <p><b>判断方法：</b>卡是美国的，IP 显示在日本，浏览器语言是中文，时区是北京。</p>
+
+  <p><b>为什么：</b>这几项不一致时，风控分数会叠加。单独一项可能放过，全撞上就拒。</p>
+
+  <p><b>处理：</b>IP、卡国、账单地址、浏览器语言尽量对齐到同一个地区。不要用机房 IP，住宅 IP 通过率高得多。</p>
+
+  <h2>原因六：失败次数太多，账号进冷却</h2>
+
+  <p><b>判断方法：</b>前三张卡还能看到不同的错误提示，现在换任何卡都是同一句 declined。</p>
+
+  <p><b>为什么：</b>连续失败会触发账号级冷却，通常 3–5 次之后开始，持续几小时到一天。</p>
+
+  <p><b>处理：</b>停手。等 24 小时，中途不要重试，不要换账号试同一张卡（会把两张卡都拖进黑名单）。</p>
+
+  <h2>原因七：平台侧就把这条路关了</h2>
+
+  <p><b>判断方法：</b>同地区同类型的卡，别人上周能过，这周全都过不了；或者官方页面把某种支付方式整个下掉了。</p>
+
+  <p><b>为什么：</b>平台会按季度调整允许的支付方式，尤其是在促销期和高风险期。</p>
+
+  <p><b>处理：</b>这不是你能解决的。等，或者换路径。</p>
+
+  <h2>处理顺序（照这个走，别乱试）</h2>
+
+  <ol>
+    <li>先确认卡的发卡国。中国大陆 → 直接放弃这条路，别浪费失败次数。</li>
+    <li>海外卡 → 核对账单地址国家与邮编。</li>
+    <li>换无痕窗口 + 关插件 + 对齐 IP 与语言，再试<b>一次</b>。</li>
+    <li>还失败 → 停 24 小时。期间不要动同一个账号。</li>
+    <li>24 小时后仍失败 → 判断为平台侧限制，改走礼品卡或代付。</li>
+  </ol>
+
+  <div class="callout warn">
+    <b>最常见的错：</b>在一小时内换七八张卡连续试。这会同时触发账号冷却和卡段黑名单，把本来能过的那张也废掉。
+  </div>
+
+  <h2>速查表：你的情况对应哪一条</h2>
+
+  <table>
+    <thead><tr><th>现象</th><th>最可能原因</th><th>先做什么</th></tr></thead>
+    <tbody>
+      <tr><td>国内银行发的双币卡</td><td>发卡地区被拦</td><td>放弃官网，改路径</td></tr>
+      <tr><td>海外卡，地址填的中国</td><td>账单地址不匹配</td><td>改成发卡国地址</td></tr>
+      <tr><td>转到银行 App 后就失败</td><td>3DS 未完成</td><td>无痕窗口重走</td></tr>
+      <tr><td>预付卡 / 礼品卡余额</td><td>品类不支持</td><td>换卡或改兑换码</td></tr>
+      <tr><td>卡是美国的、IP 是亚洲的</td><td>环境不一致</td><td>对齐 IP 与语言</td></tr>
+      <tr><td>换什么卡都同一句报错</td><td>账号进入冷却</td><td>停 24 小时</td></tr>
+      <tr><td>同地区所有人突然全挂</td><td>平台侧关闭通道</td><td>等，或换渠道</td></tr>
+    </tbody>
+  </table>
+
+  <h2>报错文案对照</h2>
+
+  <table>
+    <thead><tr><th>页面提示</th><th>含义</th><th>还能救吗</th></tr></thead>
+    <tbody>
+      <tr><td>Your card has been declined</td><td>收单方拒绝，原因未告知</td><td>看上面七条</td></tr>
+      <tr><td>Your card does not support this type of purchase</td><td>卡的品类不支持订阅</td><td>换卡</td></tr>
+      <tr><td>We are unable to authenticate your payment method</td><td>3DS 没走完</td><td>能，重走验证</td></tr>
+      <tr><td>Your card has insufficient funds</td><td>额度或币种不足</td><td>能，换币种或提额</td></tr>
+      <tr><td>Something went wrong. Please try again</td><td>服务端问题，不是卡</td><td>等，换时段</td></tr>
+    </tbody>
+  </table>
+
+  <h2>有没有「一次就能过」的办法</h2>
+
+  <p>有，但它不叫办法，叫条件：<b>发卡国、账单地址、IP、浏览器语言四者一致，且这张卡没被平台标记过。</b>满足这四条，第一次就能过；不满足，试一百次也不会过。</p>
+
+  <p>如果你短期内凑不齐这四条，就别在官网上耗。看<a href="chatgpt-plus-zhifubao.html">用支付宝的三条路</a>，或者先读<a href="chatgpt-plus-daichong-kaopu.html">这 8 条硬指标</a>再决定找谁代付。</p>
+
+  <h2>关于「失败会不会影响账号」</h2>
+
+  <p>单纯的付款失败不会导致封号，只会让你进一段时间的支付冷却。真正会影响账号的是<b>用别人的卡付自己的号</b>之后被持卡人申诉（chargeback），这种情况平台会直接停用账号，且不给申诉通道。</p>
+
+  <div class="callout">
+    <b>免责声明：</b>本文只解释报错原因与处理顺序。所涉第三方服务均由独立经营者提供，本站与其无隶属关系。
+  </div>
+
+  <h2>失败记录会累积，这一点常被忽略</h2>
+
+  <p>收单方会记住这张卡在这个商户上的失败次数。连续失败三次之后，即使你换到一张正确的卡，也可能被同一套风控拦下，因为它判断的是「这个账号/环境最近在频繁试卡」。</p>
+
+  <p>所以正确的节奏是：<b>一天最多试两次，失败就停。</b>隔天换个网络环境再试，成功率明显高于当晚连试十次。这条经验比任何「神卡推荐」都管用。</p>
+
+  <h2>换哪张卡：按成功率排序</h2>
+
+  <p>如果确定是卡的问题，按这个顺序换，成功率高到低：</p>
+
+  <ol>
+    <li><b>家人或朋友的境外实体卡。</b>成功率最高，且续费稳定。</li>
+    <li><b>你自己的境外账户附卡。</b>次之，同样稳定。</li>
+    <li><b>充值型虚拟卡。</b>需要余额充足、能收验证码。</li>
+    <li><b>低价批量卡。</b>成功率最低，不建议用于订阅。</li>
+  </ol>
+
+  <p>很多人跳到最后一行反复试，因为便宜。实际上这是最绕远的路：试错的次数乘上时间，成本远超前三行的差价。</p>
+
+  <p class="meta">相关：<a href="chatgpt-plus-daichong-jiage.html">ChatGPT Plus 代充价格对照</a> · <a href="chatgpt-plus-zhifubao.html">用支付宝开通 Plus 的三条路</a> · <a href="claude-pro-guonei.html">Claude Pro 国内订阅指南</a></p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    订阅手记 · 海外 AI 服务支付方式资料站<br>
+    内容更新于 2026 年 12 月，价格与政策以官方页面为准。
+  </div>
+</footer>
+
+</body>
+</html>
