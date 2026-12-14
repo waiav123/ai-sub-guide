@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OpenAI API 余额一年过期：官方说不能延长，但列了四种例外</title>
+<meta name="description" content="预付费 API 余额确实一年过期，官方原文还写死「OpenAI 无法延长」；但同一篇里列了四种可申诉的退款例外，也写明 auto-reload 在设置流程中默认开启。这篇按官方帮助页逐字拆开，并标出流传的「按批次 FIFO 先扣」在官方页里找不到对应原文。">
+<link rel="canonical" href="https://waiav123.github.io/ai-sub-guide/openai-api-credits-expiry.html">
+<meta name="robots" content="index,follow">
+<link rel="stylesheet" href="style.css">
+<meta property="og:title" content="OpenAI API 余额过期：不可延长、四种例外、auto-reload 默认开">
+<meta property="og:type" content="article">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"OpenAI API 预付费余额会过期吗？","acceptedAnswer":{"@type":"Answer","text":"会。官方原文是：购买的点数在一年后过期；2026 年 11 月 13 日之后在日本购买的额度 180 天后过期。同句还写明 OpenAI 无法延长购买额度或赠额度的有效期。"}},
+{"@type":"Question","name":"过期之后还能申请退款吗？","acceptedAnswer":{"@type":"Answer","text":"官方写的是点数不可退款，除非法律或合同要求，或者符合已批准的例外。例外包括：可核实的账单错误、已确认的服务故障、已确认的账号限制错误；已经用掉的部分只有在确认未授权使用或核实账务更正时才可能退。"}},
+{"@type":"Question","name":"auto-reload 是默认开启的吗？","acceptedAnswer":{"@type":"Answer","text":"是。官方原文写「Review Use auto-reload before confirming your purchase. It is turned on by default during setup.」买的时候它会自动勾上，不想要必须自己关掉。"}},
+{"@type":"Question","name":"余额是按购买批次先到期先扣吗？","acceptedAnswer":{"@type":"Answer","text":"官方页里找不到这句。官方只写「如果账号有免费额度，会先用免费额度再用手付额度」，没有按批次从早到晚扣减的表述。把它当成官方规则引用是不成立的。"}},
+{"@type":"Question","name":"最低充多少，账户能存多少？","acceptedAnswer":{"@type":"Answer","text":"官方写最低购买额是 5 美元，默认金额 10 美元。账户能持有多少由信任等级决定，信任等级基于使用与付款历史，等级越高可持有的余额上限越高。"}}
+]}
+</script>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="index.html">订阅手记</a>
+    <nav>
+      <a href="index.html">总览</a>
+      <a href="api-vs-plus.html">API 与订阅</a>
+      <a href="refund-policy.html">退款</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <h1>余额一年过期是真的，但「不能延长」后面还有四种例外</h1>
+  <p class="meta">核对日期 2026-12-15 · 约 2,800 字 · 阅读 9 分钟</p>
+
+  <p class="lead">「API 余额一年就过期」这句在中文圈传得很广，基本没错。错的是它后面那半句——很多人接着写「所以过期就一分钱拿不回」。官方那篇帮助页一共五千多字符，中文教程通常只抄了第一句，剩下的四种例外、默认开启的自动充值、以及日本区 180 天的生效日期，全被省掉了。</p>
+
+  <p>先把最硬的一句放在前面，因为它没有余地：<b>「Purchased credits expire after one year. Credits purchased in Japan after November 13, 2026 expire after 180 days. OpenAI cannot extend the expiration date of purchased credits or credit grants.」</b></p>
+
+  <p>这句里有三个信息点，中文转述通常只保留第一个。第二是日本区被单独缩短到 180 天，而且限定语是「after November 13, 2026」——2026 年 11 月 13 日之前在日本买的额度，仍然按一年算。第三是「OpenAI cannot extend」，这句话把「找客服延期」这条路彻底关掉，不是「很难」，是明文写着不行。</p>
+
+  <h2>四种可申诉的例外：官方这一段几乎没人转</h2>
+
+  <p>紧接着的那一段，才是真正对钱包有用的部分。官方原文写的是点数不可退款，除非法律或合同要求，或者符合已批准的例外，然后逐项列出：</p>
+
+  <table>
+    <thead><tr><th>情形</th><th>能不能申诉退</th><th>原文依据</th></tr></thead>
+    <tbody>
+      <tr><td>可核实的账单错误</td><td>未使用的额度可以</td><td>Unused credits may qualify for a refund for a verified billing error</td></tr>
+      <tr><td>已确认的服务故障</td><td>未使用的额度可以</td><td>or a confirmed OpenAI service failure</td></tr>
+      <tr><td>账号被错误限制</td><td>未使用的额度可以</td><td>or incorrect account restriction</td></tr>
+      <tr><td>确认的未授权使用</td><td>已用掉的部分也可能退</td><td>Credits already used may qualify only for confirmed unauthorized use</td></tr>
+    </tbody>
+  </table>
+
+  <p>注意前三条的限定词都是「未使用」。也就是说，余额被用掉了再回头说「我账户出过问题」，能退的空间极小；能退的是那些还躺在账上、但因为平台侧原因没用成的部分。第四条是唯一覆盖已用额度的，但它要求的是「确认的未授权使用」——有人拿你的 key 刷了钱，并且能核实。</p>
+
+  <p>这一段对照「过期」这件事看，会产生一个反直觉的结论：<b>余额过期不在四种例外里。</b>过期是时间到了，不是账单错了、不是服务坏了、不是账号被误限、也不是被盗刷。所以「过期了能不能退」这个问题，官方给出的答案是「不在这四条里」，而不是「可以商量」。</p>
+
+  <h2>被默认打开的那个开关：auto-reload</h2>
+
+  <p>官方页里有一句很短的提醒，语气比其他段落都急：<b>「Review Use auto-reload before confirming your purchase. It is turned on by default during setup. Turn it off if you do not want automatic credit purchases.」</b></p>
+
+  <p>「默认开启」四个字是关键。也就是说，你按流程走完第一次充值，自动充值就是开着的，除非你主动关。它的作用是在余额低于阈值时自动再买一笔——这在长期跑服务时是优点，在「只想试一下」时就是风险：你可能在没打算继续用的时候，账户又扣了一笔。</p>
+
+  <p>所以第一次充值之后应该做两个动作，而不是一个：确认余额到账；进设置把 auto-reload 的状态核一遍。这两件事在界面上不在一起，先做哪个都行，但不能只做第一个。</p>
+
+  <h3>金额与上限：三个官方数字</h3>
+
+  <p>官方给的额度规则里还有三个具体数字，都写在同一篇里：最低购买额 <b>5 美元</b>，默认金额 <b>10 美元</b>；账户能持有的余额上限由<b>信任等级</b>决定，而信任等级基于使用与付款历史。第三条最容易被误解成「充多了会有优惠」，实际上它是个天花板：等级不够时，你充不进去更多。</p>
+
+  <h2>哪些说法在官方页里找不到</h2>
+
+  <p>这一节是本文和大多数教程差别最大的地方。下面三条在中文内容里出现频率很高，但逐字核过官方那篇，没有对应原文。</p>
+
+  <table>
+    <thead><tr><th>流传说法</th><th>官方原文里有没有</th><th>官方实际写了什么</th></tr></thead>
+    <tbody>
+      <tr><td>按购买批次从早到晚扣减（FIFO）</td><td>没有这句</td><td>只写「如果账号有免费额度，会先用免费额度再用手付额度」</td></tr>
+      <tr><td>过期前会发邮件提醒</td><td>没有</td><td>未取到任何提醒机制的表述</td></tr>
+      <tr><td>余额可以转移或退回到银行卡</td><td>没有</td><td>只写了四种申诉例外，没有转移或原路退回的通道</td></tr>
+    </tbody>
+  </table>
+
+  <p>「FIFO 批次」这条最值得说清，因为它听起来非常技术、非常像官方规则。官方页只写了两级顺序：免费额度先用完，再用付费额度。至于付费额度内部是不是按批次从早到晚扣，这一页没写。可能有别的页面写过，也可能只是某个开发者根据账单推算出来的经验——在没有原文之前，它只能算经验，不能算规则。</p>
+
+  <p>「过期前提醒」也一样。没有提醒这件事在实践中很要命：一年之后你登录，发现余额没了，没有任何一封邮件可以作为凭据。所以真正保险的做法不是等提醒，是自己记下购买月份，在第十个月左右把余额用掉或决定不再充。</p>
+
+  <h2>怎么算「这笔余额还值不值得继续充」</h2>
+
+  <p>把上面几条合起来，可以得出一个很简单的决策逻辑，不需要任何预测：</p>
+
+  <ol>
+    <li><b>先估十二个月内的实际消耗。</b>余额的有效期是一年，超过一年用不完的部分等于归零，所以充值额应该按「一年内肯定能用完」来设，而不是按「单价更划算」来设。</li>
+    <li><b>确认 auto-reload 的状态。</b>默认开启意味着它会替你做决定，而它的决定依据是余额阈值，不是你的使用计划。</li>
+    <li><b>把免费额度与付费额度分开算。</b>免费额度先用完，这一段不占用你的付费余额，但也不延长付费余额的有效期。</li>
+    <li><b>不要指望过期后退款。</b>四种例外里没有「过期」这一项，找客服最多得到一句条款复述。</li>
+  </ol>
+
+  <p>如果你的问题是「API 和 Plus 订阅到底该买哪个」，那是另一套账，见<a href="api-vs-plus.html">这一页</a>；如果扣款本身失败，余额与订阅两边的排查顺序不一样，见<a href="charge-failed-retry.html">扣款失败对照表</a>。退款这一侧各家平台的总则在<a href="refund-policy.html">退款政策那一页</a>。</p>
+
+  <p class="meta">相关：<a href="api-vs-plus.html">API 与 Plus 是两套账</a> · <a href="codex-quota.html">额度上限怎么算</a> · <a href="charge-failed-retry.html">扣款失败四种情况</a> · <a href="refund-policy.html">退款政策原文</a></p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    <p>订阅手记 · 只整理公开信息，不提供账号、代付或任何交易服务。</p>
+  </div>
+</footer>
+
+</body>
+</html>
