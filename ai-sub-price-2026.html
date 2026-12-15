@@ -66,8 +66,89 @@
   <ul>
     <li><b>到手价是区间。</b>下限通常是低价区或年付折算，上限通常是代充加价或单月购买。差的那几十块，就是你为「省事」付的钱。</li>
     <li><b>「付款难度」不是绝对的。</b>它表示平均要试几次，不是「不可能」。难度高的产品，配好账号和支付方式一样能过。</li>
-    <li><b>续费稳定性和付款难度是两件事。全表最需要解释的一格是<a href="claude-max-guonei.html">Claude Max 那一档为什么续费稳定性只给中低</a>。</b>有的产品第一次难付、之后很稳；有的第一次容易、每次续费都要折腾。</li>
+    <li><b>续费稳定性和付款难度是两件事。全表最需要解释的一格是<a href="claude-pro-guonei.html#tiers">Claude Max 那一档为什么续费稳定性只给中低</a>。</b>有的产品第一次难付、之后很稳；有的第一次容易、每次续费都要折腾。</li>
   </ul>
+
+  <h2 id="guonei-table">九个产品的国内付费对照：同一种问法，九种答案</h2>
+
+  <p>「国内怎么订阅」这句话，九个产品问的是同一句，答案却各不相同：卡在哪一环、要不要换区、封号条款怎么写，每家都不一样。下面这张表把它们排在一起，最后一列指向每个产品讲得最细的那一节。</p>
+
+  <table>
+    <thead><tr><th>产品 · 档位</th><th>官方月价（最低档）</th><th>国内可用支付方式</th><th>是否需换区</th><th>封号 / 停用风险口径</th><th>本篇独有的那一节</th></tr></thead>
+    <tbody>
+      <tr>
+        <td>Claude Pro</td><td>$20</td>
+        <td>海外卡直付、外区 App Store 内购、第三方代充或卡密</td>
+        <td>官网无区域价；付款需海外卡</td>
+        <td>第三方一律写「保订阅、不保封号」</td>
+        <td><a href="claude-pro-guonei.html#ban">为什么所有卖家都写「封号不保」</a></td>
+      </tr>
+      <tr>
+        <td>Claude Max（5× / 20×）</td><td>$100</td>
+        <td>同上；金额大，代充与成品号市场更混乱</td>
+        <td>同上</td>
+        <td>同 Pro，且共享号额度会被分掉</td>
+        <td><a href="claude-pro-guonei.html#tiers">贵五倍多买到的是「不被打断」</a></td>
+      </tr>
+      <tr>
+        <td>Gemini 高级方案</td><td>约 $20</td>
+        <td>充值型渠道更稳；应用内购走外区商店</td>
+        <td>是，账号与商店区域要一致</td>
+        <td>家庭组共享涉及额度与责任划分</td>
+        <td><a href="gemini-guonei-zhifu.html">家庭组这一列要单独读</a></td>
+      </tr>
+      <tr>
+        <td>Copilot Pro</td><td>$20</td>
+        <td>信用卡直付；能否下单取决于账单区域</td>
+        <td>看区域，微软的账单区域口径与别家不同</td>
+        <td>主要风险是「买了用不上」，不是封号</td>
+        <td><a href="copilot-pro-guonei.html">微软的账单区域与别家不同</a></td>
+      </tr>
+      <tr>
+        <td>Cursor Pro</td><td>$20</td>
+        <td>Stripe 直付，国内卡部分可过</td>
+        <td>多数情况不需要</td>
+        <td>账号风险低；额度按「快速请求」计</td>
+        <td><a href="cursor-guonei.html">快速请求是什么</a></td>
+      </tr>
+      <tr>
+        <td>Grok（SuperGrok / X Premium+）</td><td>约 $30</td>
+        <td>走 X 账号 → Stripe → 卡，三段任一不合规都卡</td>
+        <td>是，跟 X 账号区域绑定</td>
+        <td>X 账号本身的状态决定订阅能不能续</td>
+        <td><a href="grok-guonei.html">X→Stripe→卡 这条链</a></td>
+      </tr>
+      <tr>
+        <td>Midjourney 基础档</td><td>$10</td>
+        <td>Stripe 直付；使用需配合 Discord</td>
+        <td>一般不需要</td>
+        <td>账号风险低；额度消耗在「快速时长」</td>
+        <td><a href="midjourney-guonei.html">快速时长怎么被吃掉</a></td>
+      </tr>
+      <tr>
+        <td>Notion AI（按席位加购）</td><td>约 $10–12 / 席位</td>
+        <td>信用卡直付，加购在 workspace 账单页</td>
+        <td>一般不需要</td>
+        <td>账号风险低；成本风险在「席位算错」</td>
+        <td><a href="notion-ai-guonei.html">席位与访客不是一回事</a></td>
+      </tr>
+      <tr>
+        <td>Perplexity Pro</td><td>$20</td>
+        <td>信用卡或应用内购</td>
+        <td>看渠道，年付折扣常与外区绑定</td>
+        <td>账号风险低；免费档与 Pro 的差距在提问次数</td>
+        <td><a href="perplexity-pro-guonei.html">第 11 次提问</a></td>
+      </tr>
+    </tbody>
+  </table>
+
+  <p>读这张表要抓三件事：</p>
+
+  <ol>
+    <li><b>「是否需要换区」这一列决定操作成本。</b>写「是」的三家（Gemini、Grok、Copilot），难的不是付款本身，是让账号区域、商店区域、银行卡国家三者对齐，任何一项错位都会在最后一步被拒。</li>
+    <li><b>「封号风险口径」这一列只有 Claude 系是硬条款。</b>其它几家的风险主要落在「买了用不上」和「额度算错」上，性质完全不同——前者是钱的风险，后者是时间的风险。</li>
+    <li><b>最后一列是这张表的价值所在。</b>表只能回答「大概多少钱、大概多难」，每个产品真正独有的机制——快速请求、快速时长、席位算法、家庭组、第 11 次提问——都在各自那一页里，表是索引，不是替代品。</li>
+  </ol>
 
   <h2>到手价是怎么构成的</h2>
 
